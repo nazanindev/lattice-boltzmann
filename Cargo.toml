@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["crates/lbm", "crates/lbm-gpu", "crates/viewer", "crates/viewer3d"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+
+# The validation tests run hundreds of thousands of steps; unoptimized they take forever.
+[profile.dev]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
